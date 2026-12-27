@@ -1,0 +1,384 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  @include container;
+  padding-top: 28px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tickerBar {
+  @include card-surface;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.pairTabs {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.pairBtn {
+  padding: 7px 12px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  font-family: $font-mono;
+  font-size: 12px;
+  color: $text-secondary;
+}
+
+.pairActive {
+  background: $accent-white;
+  color: $bg-primary;
+  border-color: $accent-white;
+  font-weight: 600;
+}
+
+.tickerStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+
+  span {
+    display: block;
+    font-family: $font-mono;
+    font-size: 10px;
+    color: $text-muted;
+  }
+
+  strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: $font-mono;
+    font-size: 15px;
+  }
+}
+
+.up {
+  color: $accent-emerald;
+}
+
+.down {
+  color: $accent-rose;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.72fr) minmax(250px, 0.8fr);
+  gap: 14px;
+  align-items: start;
+
+  @include respond-below($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chartPanel,
+.bookPanel,
+.ticketPanel {
+  @include card-surface;
+  padding: 18px;
+}
+
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: $font-mono;
+  font-size: 11px;
+  color: $text-muted;
+  margin-bottom: 14px;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.liveTag {
+  padding: 2px 7px;
+  border-radius: $radius-pill;
+  background: rgba(52, 211, 153, 0.14);
+  color: $accent-emerald;
+}
+
+.sparkSvg {
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+}
+
+.ordersPanel {
+  padding-top: 16px;
+  border-top: 1px solid $border-subtle;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+
+  th,
+  td {
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 1px solid $border-subtle;
+    white-space: nowrap;
+  }
+
+  th {
+    font-family: $font-mono;
+    font-size: 10.5px;
+    color: $text-muted;
+    text-transform: uppercase;
+  }
+}
+
+.mono {
+  font-family: $font-mono;
+}
+
+.buyTag,
+.sellTag {
+  font-family: $font-mono;
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.buyTag {
+  background: rgba(52, 211, 153, 0.14);
+  color: $accent-emerald;
+}
+
+.sellTag {
+  background: rgba(251, 113, 133, 0.14);
+  color: $accent-rose;
+}
+
+.statusCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: $text-secondary;
+}
+
+.cancelBtn {
+  color: $text-muted;
+
+  &:hover {
+    color: $accent-rose;
+  }
+}
+
+.bookRows {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bookRow {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-family: $font-mono;
+  font-size: 12px;
+  overflow: hidden;
+
+  span {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+.depthAsk,
+.depthBid {
+  position: absolute !important;
+  inset: 0 0 0 auto;
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
+.depthAsk {
+  background: rgba(251, 113, 133, 0.11);
+}
+
+.depthBid {
+  background: rgba(52, 211, 153, 0.11);
+}
+
+.spreadBar {
+  margin: 10px 0;
+  padding: 8px;
+  border-top: 1px solid $border-subtle;
+  border-bottom: 1px solid $border-subtle;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: $font-mono;
+
+  strong {
+    font-size: 15px;
+  }
+
+  span {
+    font-size: 11px;
+    color: $text-muted;
+  }
+}
+
+.sideTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sideBtn {
+  padding: 9px;
+  border-radius: $radius-sm;
+  border: 1px solid $border-subtle;
+  font-size: 13px;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.sideBuyActive {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: $accent-emerald;
+}
+
+.sideSellActive {
+  background: rgba(251, 113, 133, 0.16);
+  border-color: rgba(251, 113, 133, 0.45);
+  color: $accent-rose;
+}
+
+.typeRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  button {
+    font-family: $font-mono;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    color: $text-muted;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+  }
+}
+
+.typeActive {
+  color: $text-primary !important;
+  border-color: $accent-white !important;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  span {
+    font-family: $font-mono;
+    font-size: 11px;
+    color: $text-muted;
+  }
+
+  input {
+    padding: 9px 11px;
+    border-radius: $radius-sm;
+    border: 1px solid $border-subtle;
+    background: $bg-primary;
+    font-family: $font-mono;
+    font-size: 13px;
+    outline: none;
+
+    &:focus {
+      border-color: $border-strong;
+    }
+
+    &:disabled {
+      opacity: 0.65;
+    }
+  }
+}
+
+.quickAmounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+
+  button {
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid $border-subtle;
+    background: $bg-primary;
+    font-family: $font-mono;
+    font-size: 10.5px;
+    color: $text-secondary;
+
+    &:hover {
+      border-color: $border-medium;
+    }
+  }
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 8px;
+  border-top: 1px solid $border-subtle;
+  font-size: 13px;
+  color: $text-secondary;
+
+  strong {
+    font-family: $font-mono;
+    font-size: 15px;
+    color: $text-primary;
+  }
+}
+
+.submitBtn {
+  padding: 11px;
+  border-radius: $radius-sm;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.submitBuy {
+  background: $accent-emerald;
+  color: #052e16;
+}
+
+.submitSell {
+  background: $accent-rose;
+  color: #4c0519;
+}
